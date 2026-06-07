@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TabTranscode - Transcripción visual de melodías</title>
+    <title>TabTranscode – Entrada y salida multiinstrumento</title>
     <style>
         :root {
             --bg: #1a1a2e;
@@ -13,80 +13,57 @@
             --text2: #b0b0c0;
             --accent: #4ecdc4;
             --accent2: #ff6b6b;
-            --gold: #f0c060;
             --border: #3a3a55;
             --radius: 10px;
             --shadow: 0 4px 20px rgba(0,0,0,0.4);
         }
         * { margin:0; padding:0; box-sizing:border-box; }
         body {
-            background: var(--bg);
-            color: var(--text);
+            background: var(--bg); color: var(--text);
             font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
-            display: flex;
-            justify-content: center;
-            align-items: flex-start;
-            min-height: 100vh;
-            padding: 15px;
-            line-height: 1.5;
+            display: flex; justify-content: center; align-items: flex-start;
+            min-height: 100vh; padding: 15px; line-height: 1.5;
         }
-        .container { width: 100%; max-width: 800px; display: flex; flex-direction: column; gap: 18px; }
+        .container { width: 100%; max-width: 900px; display: flex; flex-direction: column; gap: 18px; }
         header { text-align: center; padding: 8px 0; }
         header h1 {
             font-size: 2rem; font-weight: 700; letter-spacing: -0.5px;
             background: linear-gradient(135deg, var(--accent), #7b68ee);
             -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
-            margin-bottom: 2px;
         }
-        header .subtitle { font-size: 0.85rem; color: var(--text2); letter-spacing: 0.3px; }
+        .subtitle { font-size: 0.85rem; color: var(--text2); }
         .card {
             background: var(--surface); border: 1px solid var(--border);
             border-radius: var(--radius); padding: 16px 18px; box-shadow: var(--shadow);
         }
-        .card h2 {
-            font-size: 0.85rem; font-weight: 600; margin-bottom: 10px;
-            color: var(--accent); letter-spacing: 0.2px; text-transform: uppercase;
-        }
-        .canvas-wrapper {
-            position: relative; width: 100%; background: #1e1e30;
-            border-radius: var(--radius); overflow: hidden;
-            box-shadow: inset 0 0 30px rgba(0,0,0,0.5); border: 1px solid var(--border);
-        }
-        canvas { display: block; width: 100%; height: auto; image-rendering: auto; }
-        .btn-row { display: flex; gap: 10px; flex-wrap: wrap; }
+        .card h2 { font-size: 0.85rem; font-weight: 600; margin-bottom: 10px; color: var(--accent); text-transform: uppercase; }
+        .canvas-wrapper { background: #1e1e30; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--border); }
+        canvas { display: block; width: 100%; height: auto; }
+        .btn-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
         button {
             background: var(--surface2); color: var(--text); border: 1px solid var(--border);
             padding: 10px 18px; border-radius: 8px; cursor: pointer; font-size: 0.9rem;
-            font-weight: 500; letter-spacing: 0.2px; transition: all 0.2s ease; white-space: nowrap;
+            font-weight: 500; transition: 0.2s; white-space: nowrap;
         }
-        button:hover { background: #3a3a60; border-color: #5a5a80; transform: translateY(-1px); box-shadow: 0 3px 12px rgba(0,0,0,0.3); }
+        button:hover { background: #3a3a60; border-color: #5a5a80; transform: translateY(-1px); }
         button.danger { background: #4a2020; border-color: #6a3030; color: #ffaaaa; }
-        button.danger:hover { background: #5a2828; border-color: #8a4040; }
         button.primary { background: #1a4a40; border-color: #2a6a60; color: #b0f0e0; font-weight: 600; }
-        button.primary:hover { background: #1e5a4e; border-color: #3a8a7a; }
         select {
             background: var(--surface2); color: var(--text); border: 1px solid var(--border);
             padding: 10px 14px; border-radius: 8px; font-size: 0.9rem; cursor: pointer;
-            font-weight: 500; letter-spacing: 0.2px; transition: all 0.2s ease; min-width: 200px;
-            appearance: none; -webkit-appearance: none;
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23b0b0c0' fill='none' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+            font-weight: 500; min-width: 200px; appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23b0b0c0' fill='none' stroke-width='2'/%3E%3C/svg%3E");
             background-repeat: no-repeat; background-position: right 12px center; padding-right: 35px;
         }
-        select:hover { border-color: #5a5a80; }
-        .tablature-display, .text-output {
+        .text-output {
             font-family: 'SF Mono', 'Cascadia Code', 'Consolas', monospace;
-            font-size: 0.85rem; background: #111122; color: #e8e8f0;
-            padding: 12px 16px; border-radius: 8px; white-space: pre-wrap;
-            overflow-x: auto; line-height: 1.6; border: 1px solid var(--border);
-            min-height: 40px; user-select: all;
+            font-size: 0.8rem; background: #111122; color: #e8e8f0;
+            padding: 12px; border-radius: 8px; white-space: pre-wrap; border: 1px solid var(--border);
         }
-        .notes-summary { font-size: 0.8rem; color: var(--text2); display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-        .notes-summary .badge { background: var(--surface2); padding: 4px 10px; border-radius: 20px; font-weight: 500; border: 1px solid var(--border); }
-        @media (max-width: 600px) {
+        .row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-bottom: 8px; }
+        @media (max-width: 700px) {
             .card { padding: 12px 10px; }
             button { padding: 8px 12px; font-size: 0.8rem; }
-            select { padding: 8px 10px; font-size: 0.8rem; min-width: 150px; padding-right: 28px; }
-            .tablature-display, .text-output { font-size: 0.7rem; padding: 8px 10px; }
         }
     </style>
 </head>
@@ -94,34 +71,40 @@
 <div class="container">
     <header>
         <h1>🎸 TabTranscode</h1>
-        <p class="subtitle">Visualización de melodías en múltiples instrumentos</p>
+        <p class="subtitle">Entrada y salida multiinstrumento con exportación gráfica</p>
     </header>
 
-    <!-- Entrada: Diapasón de guitarra -->
+    <!-- ENTRADA -->
     <div class="card">
-        <h2>📐 Diapasón de guitarra (entrada)</h2>
-        <div class="canvas-wrapper">
-            <canvas id="guitarCanvas" width="720" height="300" aria-label="Diapasón interactivo"></canvas>
-        </div>
-        <div class="btn-row" style="margin-top:10px;">
+        <h2>🎹 Instrumento de entrada</h2>
+        <div class="row">
+            <select id="inputInstrumentSelect">
+                <option value="guitar">Guitarra</option>
+                <option value="charango">Charango</option>
+                <option value="ronroco">Ronroco</option>
+                <option value="ukelele">Ukelele</option>
+                <option value="bajo">Bajo</option>
+                <option value="piano">Piano</option>
+                <option value="armonica">Armónica</option>
+                <option value="concertina">Concertina</option>
+                <option value="quena">Quena</option>
+                <option value="flauta">Flauta traversa</option>
+            </select>
             <button id="btnUndo">↩ Borrar última</button>
-            <button id="btnClear" class="danger">🗑 Limpiar todo</button>
+            <button id="btnClear" class="danger">🗑 Limpiar</button>
         </div>
-        <div class="notes-summary" id="notesSummary" style="margin-top:8px;"></div>
+        <div class="canvas-wrapper" id="inputCanvasWrapper">
+            <canvas id="inputCanvas" width="720" height="300" aria-label="Diapasón de entrada"></canvas>
+        </div>
+        <div id="inputExtraControls" style="margin-top:8px;"></div>
+        <div class="text-output" id="inputTextRep" style="margin-top:8px; max-height:100px; overflow-y:auto;"></div>
     </div>
 
-    <!-- Tablatura guitarra -->
+    <!-- SALIDA -->
     <div class="card">
-        <h2>📝 Tablatura guitarra</h2>
-        <div class="tablature-display" id="tablatureDisplay"></div>
-    </div>
-
-    <!-- Selección y salida visual -->
-    <div class="card">
-        <h2>🔀 Visualización en instrumento destino</h2>
-        <div style="display:flex; gap:12px; flex-wrap:wrap; align-items:center; margin-bottom:10px;">
-            <label for="instrumentSelect" style="font-weight:500; color:var(--text2);">Instrumento:</label>
-            <select id="instrumentSelect">
+        <h2>🔀 Instrumento de salida (transcripción)</h2>
+        <div class="row">
+            <select id="outputInstrumentSelect">
                 <option value="charango">Charango</option>
                 <option value="ronroco">Ronroco</option>
                 <option value="ukelele">Ukelele concierto</option>
@@ -133,21 +116,19 @@
                 <option value="concertina">Concertina</option>
             </select>
         </div>
-        <!-- Canvas de salida (se redibuja según instrumento) -->
-        <div class="canvas-wrapper" id="outputCanvasWrapper">
-            <canvas id="outputCanvas" width="720" height="280" aria-label="Visualización del instrumento seleccionado"></canvas>
+        <div class="canvas-wrapper">
+            <canvas id="outputCanvas" width="720" height="280" aria-label="Visualización del instrumento destino"></canvas>
         </div>
-        <!-- Texto breve de la digitación (complementario) -->
-        <div class="text-output" id="textTranscription" style="margin-top:10px; font-size:0.8rem; color:#b0b0c0;"></div>
-        <div class="btn-row" style="margin-top:10px;">
-            <button id="btnExport" class="primary">📥 Exportar a TXT</button>
+        <div class="text-output" id="outputTextRep" style="margin-top:8px; max-height:120px; overflow-y:auto;"></div>
+        <div class="btn-row">
+            <button id="btnExport" class="primary">📥 Exportar TXT (con dibujos)</button>
         </div>
     </div>
 </div>
 
 <script>
 (function() {
-    // ========== AFINACIONES Y DATOS ==========
+    // ========== DATOS Y MAPEOS ==========
     const tunings = {
         guitar:   [40,45,50,55,59,64],
         charango: [67,72,64,69,76],
@@ -159,440 +140,525 @@
     const noteNamesES = ["Do","Do#","Re","Re#","Mi","Fa","Fa#","Sol","Sol#","La","La#","Si"];
     const noteNameMap = {};
     for (let oct=2; oct<=6; oct++) {
-        for (let n=0; n<12; n++) {
-            noteNameMap[noteNamesES[n]+oct] = ["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"][n]+oct;
-        }
+        for (let n=0; n<12; n++) noteNameMap[noteNamesES[n]+oct] = ["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"][n]+oct;
     }
 
-    // ========== FUNCIONES DE MAPEO ORIGINALES ==========
     function findFingering(noteMidi, tuning, maxFret=12) {
-        let best = { string:-1, fret:99, diff:Infinity };
+        let best = { string:-1, fret:99 };
         for (let s=0; s<tuning.length; s++) {
-            const open = tuning[s];
-            const fret = noteMidi - open;
-            if (fret>=0 && fret<=maxFret) {
-                if (fret<best.fret || (fret===best.fret && s<best.string)) {
-                    best = { string:s, fret:fret };
-                }
-            }
+            const fret = noteMidi - tuning[s];
+            if (fret>=0 && fret<=maxFret && fret<best.fret) best = { string:s, fret };
         }
-        if (best.string===-1) return null;
-        return { cuerda:best.string+1, traste:best.fret };
+        return best.string===-1 ? null : { cuerda:best.string+1, traste:best.fret };
     }
+
     function pianoMapping(noteMidi) {
         const oct = Math.floor(noteMidi/12)-1;
         return `Piano: ${noteNamesES[noteMidi%12]}${oct}`;
-    }
-    function charangoMapping(noteMidi) {
-        const f = findFingering(noteMidi, tunings.charango, 10);
-        return f ? `Charango: cuerda ${f.cuerda} (par), traste ${f.traste}` : "Charango: nota fuera de rango";
-    }
-    function ronrocoMapping(noteMidi) {
-        const f = findFingering(noteMidi, tunings.ronroco, 12);
-        return f ? `Ronroco: cuerda ${f.cuerda}, traste ${f.traste}` : "Ronroco: nota fuera de rango";
-    }
-    function ukeleleMapping(noteMidi) {
-        const f = findFingering(noteMidi, tunings.ukulele, 12);
-        return f ? `Ukelele: cuerda ${f.cuerda}, traste ${f.traste}` : "Ukelele: nota fuera de rango";
-    }
-    function bajoMapping(noteMidi) {
-        const f = findFingering(noteMidi, tunings.bajo, 12);
-        return f ? `Bajo: cuerda ${f.cuerda}, traste ${f.traste}` : "Bajo: nota fuera de rango";
     }
     const quenaFingerings = {
         "G4":"Tapados: 1,2,3","A4":"Tapados: 1,2,3,4","B4":"Tapados: 1,2,3,4,5",
         "C5":"Tapados: 1,2,3,4,5,6","D5":"Tapados: 1,2,3,4 (pulgar medio)",
         "E5":"Tapados: 1,2,3","F5":"Tapados: 1,2","G5":"Tapados: 1","A5":"Todos abiertos"
     };
-    function quenaMapping(noteMidi) {
-        const noteES = pianoMapping(noteMidi).split(": ")[1];
-        const key = noteNameMap[noteES] || noteES;
-        return quenaFingerings[key] ? `Quena: ${quenaFingerings[key]}` : `Quena: digitación no definida para ${key}`;
-    }
+    const fluteFingerings = {
+        "C4":"Todos tapados","D4":"Tapados 1,2,3,4","E4":"Tapados 1,2,3","F4":"Tapados 1,2",
+        "G4":"Tapados 1,2","A4":"Tapados 1","B4":"Tapados pulgar","C5":"Pulgar medio"
+    };
     const harmonicaChart = {
         1:{blow:48,draw:50},2:{blow:50,draw:52},3:{blow:52,draw:53},4:{blow:53,draw:55},
         5:{blow:55,draw:57},6:{blow:57,draw:59},7:{blow:59,draw:60},8:{blow:60,draw:62},
         9:{blow:62,draw:64},10:{blow:64,draw:65}
     };
-    function harmonicaMapping(noteMidi) {
-        for (let h=1; h<=10; h++) {
-            if (harmonicaChart[h].blow===noteMidi) return `Armónica: orificio ${h} soplo`;
-            if (harmonicaChart[h].draw===noteMidi) return `Armónica: orificio ${h} aspiración`;
-        }
-        return "Armónica: nota no disponible (requiere bending)";
-    }
-    const fluteFingerings = {
-        "C4":"Todos tapados","D4":"Tapados 1,2,3,4","E4":"Tapados 1,2,3","F4":"Tapados 1,2",
-        "G4":"Tapados 1,2","A4":"Tapados 1","B4":"Tapados pulgar","C5":"Pulgar medio"
-    };
-    function fluteMapping(noteMidi) {
-        const noteES = pianoMapping(noteMidi).split(": ")[1];
-        const key = noteNameMap[noteES] || noteES;
-        return fluteFingerings[key] ? `Flauta: ${fluteFingerings[key]}` : `Flauta: digitación no definida`;
-    }
     const concertinaMap = {
-        "C4":"Botón 1 izquierda","D4":"Botón 2 izquierda","E4":"Botón 3 izquierda",
-        "F4":"Botón 4 izquierda","G4":"Botón 5 izquierda","A4":"Botón 1 derecha",
-        "B4":"Botón 2 derecha","C5":"Botón 3 derecha"
+        "C4":"Botón 1 izq","D4":"Botón 2 izq","E4":"Botón 3 izq","F4":"Botón 4 izq","G4":"Botón 5 izq",
+        "A4":"Botón 1 der","B4":"Botón 2 der","C5":"Botón 3 der"
     };
-    function concertinaMapping(noteMidi) {
-        const noteES = pianoMapping(noteMidi).split(": ")[1];
-        const key = noteNameMap[noteES] || noteES;
-        return concertinaMap[key] ? `Concertina: ${concertinaMap[key]}` : `Concertina: nota no mapeada`;
-    }
+
     function transcribeNota(noteMidi, instr) {
         switch(instr) {
-            case 'charango': return charangoMapping(noteMidi);
-            case 'ronroco': return ronrocoMapping(noteMidi);
-            case 'ukelele': return ukeleleMapping(noteMidi);
+            case 'guitar': return `Guitarra: MIDI ${noteMidi}`; 
+            case 'charango': const fc=findFingering(noteMidi,tunings.charango,10); return fc?`Charango: cuerda ${fc.cuerda} (par), traste ${fc.traste}`:"Charango: fuera de rango";
+            case 'ronroco': const fr=findFingering(noteMidi,tunings.ronroco,12); return fr?`Ronroco: cuerda ${fr.cuerda}, traste ${fr.traste}`:"Ronroco: fuera de rango";
+            case 'ukelele': const fu=findFingering(noteMidi,tunings.ukulele,12); return fu?`Ukelele: cuerda ${fu.cuerda}, traste ${fu.traste}`:"Ukelele: fuera de rango";
+            case 'bajo': const fb=findFingering(noteMidi,tunings.bajo,12); return fb?`Bajo: cuerda ${fb.cuerda}, traste ${fb.traste}`:"Bajo: fuera de rango";
             case 'piano': return pianoMapping(noteMidi);
-            case 'quena': return quenaMapping(noteMidi);
-            case 'armonica': return harmonicaMapping(noteMidi);
-            case 'flauta': return fluteMapping(noteMidi);
-            case 'concertina': return concertinaMapping(noteMidi);
-            case 'bajo': return bajoMapping(noteMidi);
-            default: return "Instrumento no soportado";
+            case 'quena': const nq=pianoMapping(noteMidi).split(": ")[1]; const kq=noteNameMap[nq]||nq; return quenaFingerings[kq]?`Quena: ${quenaFingerings[kq]}`:`Quena: sin digitación`;
+            case 'flauta': const nf=pianoMapping(noteMidi).split(": ")[1]; const kf=noteNameMap[nf]||nf; return fluteFingerings[kf]?`Flauta: ${fluteFingerings[kf]}`:`Flauta: sin digitación`;
+            case 'armonica': for (let h=1;h<=10;h++){ if(harmonicaChart[h].blow===noteMidi)return `Armónica: orificio ${h} soplo`; if(harmonicaChart[h].draw===noteMidi)return `Armónica: orificio ${h} aspiración`; } return "Armónica: no disponible";
+            case 'concertina': const nc=pianoMapping(noteMidi).split(": ")[1]; const kc=noteNameMap[nc]||nc; return concertinaMap[kc]?`Concertina: ${concertinaMap[kc]}`:`Concertina: sin botón`;
+            default: return "Desconocido";
         }
     }
 
-    // ========== ESTADO DE LA MELODÍA ==========
-    let melody = []; // { midi, cuerda, traste }
+    // ========== ESTADO ==========
+    let melody = []; // array de números MIDI
 
-    // ========== REFERENCIAS DOM ==========
-    const guitarCanvas = document.getElementById('guitarCanvas');
-    const gctx = guitarCanvas.getContext('2d');
+    // ========== DOM ==========
+    const inputCanvas = document.getElementById('inputCanvas');
+    const ictx = inputCanvas.getContext('2d');
     const outputCanvas = document.getElementById('outputCanvas');
     const octx = outputCanvas.getContext('2d');
-    const tablatureDisplay = document.getElementById('tablatureDisplay');
-    const textTranscription = document.getElementById('textTranscription');
-    const instrumentSelect = document.getElementById('instrumentSelect');
-    const notesSummary = document.getElementById('notesSummary');
+    const inputInstrumentSelect = document.getElementById('inputInstrumentSelect');
+    const outputInstrumentSelect = document.getElementById('outputInstrumentSelect');
+    const inputExtraControls = document.getElementById('inputExtraControls');
+    const inputTextRep = document.getElementById('inputTextRep');
+    const outputTextRep = document.getElementById('outputTextRep');
     const btnUndo = document.getElementById('btnUndo');
     const btnClear = document.getElementById('btnClear');
     const btnExport = document.getElementById('btnExport');
 
-    // ========== DIBUJO DEL DIAPASÓN DE GUITARRA (ENTRADA) ==========
-    const numFrets = 13, leftMargin=55, rightMargin=15, topMargin=38, bottomMargin=28;
-    function getFretX(f) { return leftMargin + f * (guitarCanvas.width-leftMargin-rightMargin)/(numFrets-1); }
-    function getStringY(vs) { return topMargin + vs * (guitarCanvas.height-topMargin-bottomMargin)/(5); }
-    function drawGuitar() {
-        const w=guitarCanvas.width, h=guitarCanvas.height;
-        gctx.clearRect(0,0,w,h);
-        // Fondo madera
-        gctx.fillStyle = '#3d2817'; gctx.fillRect(0,0,w,h);
-        for (let i=0;i<8;i++) { gctx.fillStyle='rgba(0,0,0,0.1)'; gctx.fillRect(leftMargin-5, topMargin+(h-topMargin-bottomMargin)*(i/8), w-leftMargin-rightMargin+10,1); }
-        const fl=leftMargin-8, fr=getFretX(12)+20, ft=topMargin-18, fb=getStringY(5)+18;
-        gctx.fillStyle='#2a1a0c'; gctx.strokeStyle='#1a0f05'; gctx.lineWidth=3;
-        gctx.beginPath(); gctx.roundRect(fl,ft,fr-fl,fb-ft,6); gctx.fill(); gctx.stroke();
-        for (let f=0;f<numFrets;f++) {
-            const fx=getFretX(f);
-            gctx.strokeStyle = f===0 ? '#e8e0d8' : '#c0b8b0';
-            gctx.lineWidth = f===0 ? 4.5 : 1.8;
-            gctx.beginPath(); gctx.moveTo(fx,getStringY(0)-10); gctx.lineTo(fx,getStringY(5)+10); gctx.stroke();
-        }
-        for (let vs=0;vs<6;vs++) {
-            gctx.strokeStyle = ['#f0ece6','#e0dce0','#d0ccd0','#c0bcc0','#b0acb0','#a09ca0'][vs];
-            gctx.lineWidth = [1.1,1.3,1.5,1.8,2.1,2.5][vs];
-            gctx.beginPath(); gctx.moveTo(getFretX(0)-3,getStringY(vs)); gctx.lineTo(getFretX(12)+3,getStringY(vs)); gctx.stroke();
-        }
-        // Marcadores
-        [3,5,7,9,12].forEach(mf=>{
-            const mx=(getFretX(mf-1)+getFretX(mf))/2;
-            const my=(mf===12)? [(getStringY(1)+getStringY(2))/2,(getStringY(3)+getStringY(4))/2] : [(getStringY(2)+getStringY(3))/2];
-            my.forEach(my=>{ gctx.fillStyle='#f5f0e8'; gctx.beginPath(); gctx.arc(mx,my,5,0,Math.PI*2); gctx.fill(); });
-        });
-        // Notas
-        melody.forEach((n,i)=>{
-            const vs = 5 - n.cuerda;
-            const sy = getStringY(vs);
-            const fx = n.traste===0 ? getFretX(0)-10 : (getFretX(n.traste-1)+getFretX(n.traste))/2;
-            gctx.fillStyle = i===melody.length-1 ? '#ff6b6b' : '#4ecdc4';
-            gctx.beginPath(); gctx.arc(fx,sy, i===melody.length-1?9:7, 0,2*Math.PI); gctx.fill();
-            gctx.fillStyle='#fff'; gctx.font='bold 8px sans-serif'; gctx.textAlign='center'; gctx.fillText(i+1,fx,sy);
-        });
-    }
+    // ========== DIBUJO Y ENTRADA POR INSTRUMENTO ==========
+    let currentInputInstrument = 'guitar';
+    let quenaState = { holes: [false,false,false,false,false,false] }; // true=tapado
+    let fluteState = { holes: [false,false,false,false,false,false] };
 
-    // ========== DIBUJO DEL INSTRUMENTO DE SALIDA ==========
-    function drawOutputInstrument(instr) {
-        const w=outputCanvas.width, h=outputCanvas.height;
-        octx.clearRect(0,0,w,h);
-        if (melody.length===0) {
-            octx.fillStyle='#888'; octx.font='14px sans-serif'; octx.textAlign='center';
-            octx.fillText('Añade notas en el diapasón de guitarra',w/2,h/2);
-            return;
-        }
-        if (['charango','ronroco','ukelele','bajo'].includes(instr)) {
-            drawStringInstrument(instr);
+    function drawInputCanvas() {
+        const instr = currentInputInstrument;
+        ictx.clearRect(0,0,inputCanvas.width,inputCanvas.height);
+        if (['guitar','charango','ronroco','ukelele','bajo'].includes(instr)) {
+            drawStringInput(instr);
         } else if (instr==='piano') {
-            drawPiano();
+            drawPianoInput();
         } else if (instr==='armonica') {
-            drawHarmonica();
+            drawHarmonicaInput();
         } else if (instr==='concertina') {
-            drawConcertina();
+            drawConcertinaInput();
         } else if (instr==='quena' || instr==='flauta') {
-            drawWind(instr);
+            drawWindInput(instr);
         }
+        updateInputTextRep();
     }
 
-    function drawStringInstrument(instr) {
+    function drawStringInput(instr) {
         const tuning = tunings[instr];
         const numStrings = tuning.length;
         const maxFret = (instr==='charango')?10:12;
-        const w=outputCanvas.width, h=outputCanvas.height;
-        octx.fillStyle='#2e1d10'; octx.fillRect(0,0,w,h);
+        const w=inputCanvas.width, h=inputCanvas.height;
+        ictx.fillStyle='#2e1d10'; ictx.fillRect(0,0,w,h);
         const lM=50, rM=15, tM=30, bM=25;
-        const fretW = (w-lM-rM)/(maxFret);
+        const fretW = (w-lM-rM)/maxFret;
         for (let f=0; f<=maxFret; f++) {
             const fx = lM + f*fretW;
-            octx.strokeStyle = f===0 ? '#ddd' : '#999';
-            octx.lineWidth = f===0 ? 3 : 1.5;
-            octx.beginPath(); octx.moveTo(fx, tM); octx.lineTo(fx, h-bM); octx.stroke();
+            ictx.strokeStyle = f===0?'#ddd':'#999'; ictx.lineWidth = f===0?3:1.5;
+            ictx.beginPath(); ictx.moveTo(fx,tM); ictx.lineTo(fx,h-bM); ictx.stroke();
         }
         for (let s=0; s<numStrings; s++) {
             const sy = tM + s*(h-tM-bM)/(numStrings-1);
-            octx.strokeStyle = '#ccc'; octx.lineWidth = 1.5;
-            octx.beginPath(); octx.moveTo(lM-5, sy); octx.lineTo(lM+maxFret*fretW+5, sy); octx.stroke();
+            ictx.strokeStyle='#ccc'; ictx.lineWidth=1.5;
+            ictx.beginPath(); ictx.moveTo(lM-5,sy); ictx.lineTo(lM+maxFret*fretW+5,sy); ictx.stroke();
         }
-        // Marcar notas
-        melody.forEach((n,i)=>{
-            const fing = findFingering(n.midi, tuning, maxFret);
-            if (!fing) return;
-            const s = fing.cuerda-1; // índice 0
-            const fret = fing.traste;
+        melody.forEach((midi,idx)=>{
+            const f = findFingering(midi, tuning, maxFret);
+            if (!f) return;
+            const s = f.cuerda-1, fret = f.traste;
             const sy = tM + s*(h-tM-bM)/(numStrings-1);
             const fx = fret===0 ? lM-8 : lM + (fret-0.5)*fretW;
-            octx.fillStyle = i===melody.length-1 ? '#ff6b6b' : '#4ecdc4';
-            octx.beginPath(); octx.arc(fx, sy, 7, 0, 2*Math.PI); octx.fill();
-            octx.fillStyle='#fff'; octx.font='bold 8px sans-serif'; octx.textAlign='center'; octx.fillText(i+1, fx, sy);
+            ictx.fillStyle = idx===melody.length-1?'#ff6b6b':'#4ecdc4';
+            ictx.beginPath(); ictx.arc(fx,sy,7,0,2*Math.PI); ictx.fill();
+            ictx.fillStyle='#fff'; ictx.font='bold 8px sans-serif'; ictx.textAlign='center'; ictx.fillText(idx+1,fx,sy);
         });
-        // Nombre cuerdas
-        octx.fillStyle='#ccc'; octx.font='10px sans-serif'; octx.textAlign='right';
-        for (let s=0; s<numStrings; s++) octx.fillText(s+1, lM-10, tM+s*(h-tM-bM)/(numStrings-1));
     }
 
-    function drawPiano() {
-        const w=outputCanvas.width, h=outputCanvas.height;
-        octx.fillStyle='#1a1a1a'; octx.fillRect(0,0,w,h);
-        const startOct=3, endOct=5; // mostrar Do3 a Si4
+    function drawPianoInput() {
+        const w=inputCanvas.width, h=inputCanvas.height;
+        ictx.fillStyle='#1a1a1a'; ictx.fillRect(0,0,w,h);
+        const startOct=3, endOct=5;
         const whiteKeys = [0,2,4,5,7,9,11];
         const totalWhite = (endOct-startOct+1)*7;
-        const keyW = (w-40)/totalWhite;
-        const left=20, top=30, keyH=h-60;
-        // Blancas
+        const keyW = (w-40)/totalWhite, left=20, top=30, keyH=h-60;
         for (let oct=startOct; oct<=endOct; oct++) {
             for (let i=0; i<7; i++) {
                 const midi = (oct+1)*12 + whiteKeys[i];
                 const x = left + ((oct-startOct)*7 + i)*keyW;
-                octx.fillStyle='#f8f8f0'; octx.strokeStyle='#333'; octx.lineWidth=1;
-                octx.fillRect(x, top, keyW-1, keyH);
-                octx.strokeRect(x, top, keyW-1, keyH);
-                // marcar nota si existe
-                const found = melody.filter(n=>n.midi===midi);
+                ictx.fillStyle='#f8f8f0'; ictx.strokeStyle='#333'; ictx.lineWidth=1;
+                ictx.fillRect(x,top,keyW-1,keyH); ictx.strokeRect(x,top,keyW-1,keyH);
+                const found = melody.filter(m=>m===midi);
                 if (found.length) {
-                    octx.fillStyle='#ff6b6b';
-                    found.forEach((n,idx)=> {
-                        const pos = melody.indexOf(n);
-                        octx.beginPath(); octx.arc(x+keyW/2, top+keyH-15-pos*10, 5, 0,2*Math.PI); octx.fill();
-                        octx.fillStyle='#fff'; octx.font='7px sans-serif'; octx.fillText(pos+1, x+keyW/2, top+keyH-15-pos*10);
-                    });
-                }
-            }
-        }
-        // Negras
-        const blackKeys = [1,3,6,8,10];
-        for (let oct=startOct; oct<=endOct; oct++) {
-            for (let b of blackKeys) {
-                const midi = (oct+1)*12 + b;
-                const whiteIndex = (oct-startOct)*7 + [0,1,3,4,5][blackKeys.indexOf(b)];
-                const x = left + whiteIndex*keyW + keyW*0.6;
-                octx.fillStyle='#222'; octx.fillRect(x, top, keyW*0.6, keyH*0.6);
-                // marcar
-                const found = melody.filter(n=>n.midi===midi);
-                if (found.length) {
-                    octx.fillStyle='#ff6b6b';
-                    found.forEach((n,idx)=> {
-                        const pos = melody.indexOf(n);
-                        octx.beginPath(); octx.arc(x+keyW*0.3, top+keyH*0.45-pos*8, 4, 0,2*Math.PI); octx.fill();
-                        octx.fillStyle='#fff'; octx.font='6px sans-serif'; octx.fillText(pos+1, x+keyW*0.3, top+keyH*0.45-pos*8);
-                    });
+                    ictx.fillStyle='#ff6b6b';
+                    found.forEach((_,idx2)=>{ const pos = melody.indexOf(midi);
+                        ictx.beginPath(); ictx.arc(x+keyW/2, top+keyH-15-pos*10, 5, 0,2*Math.PI); ictx.fill(); });
                 }
             }
         }
     }
 
-    function drawHarmonica() {
-        const w=outputCanvas.width, h=outputCanvas.height;
-        octx.fillStyle='#1a1a2e'; octx.fillRect(0,0,w,h);
+    function drawHarmonicaInput() {
+        const w=inputCanvas.width, h=inputCanvas.height;
+        ictx.fillStyle='#1a1a2e'; ictx.fillRect(0,0,w,h);
         const holes=10, cellW=(w-60)/holes, left=30, top=50, cellH=40;
-        octx.fillStyle='#ccc'; octx.font='12px sans-serif'; octx.textAlign='center';
+        ictx.fillStyle='#ccc'; ictx.font='12px sans-serif'; ictx.textAlign='center';
         for (let i=1; i<=holes; i++) {
-            const x = left + (i-1)*cellW + cellW/2;
-            octx.fillText(i, x, top-15);
-            octx.strokeStyle='#555'; octx.strokeRect(left+(i-1)*cellW, top, cellW, cellH);
-            octx.strokeRect(left+(i-1)*cellW, top+cellH, cellW, cellH);
-            octx.fillStyle='#888'; octx.fillText('S', x, top+cellH/2+4);
-            octx.fillText('A', x, top+cellH+cellH/2+4);
+            const x = left+(i-1)*cellW+cellW/2;
+            ictx.fillText(i, x, top-15);
+            ictx.strokeStyle='#555'; ictx.strokeRect(left+(i-1)*cellW, top, cellW, cellH);
+            ictx.strokeRect(left+(i-1)*cellW, top+cellH, cellW, cellH);
+            ictx.fillText('S', x, top+cellH/2+4);
+            ictx.fillText('A', x, top+cellH+cellH/2+4);
         }
-        // Marcar notas
-        melody.forEach((n,idx)=>{
-            let hole=null, type=null;
+        melody.forEach((midi,idx)=>{
             for (let h=1; h<=10; h++) {
-                if (harmonicaChart[h].blow===n.midi) { hole=h; type='blow'; break; }
-                if (harmonicaChart[h].draw===n.midi) { hole=h; type='draw'; break; }
+                let type=null;
+                if (harmonicaChart[h].blow===midi) type='blow';
+                else if (harmonicaChart[h].draw===midi) type='draw';
+                if (type) {
+                    const x = left+(h-1)*cellW+cellW/2;
+                    const y = type==='blow'? top+cellH/2 : top+cellH+cellH/2;
+                    ictx.fillStyle = idx===melody.length-1?'#ff6b6b':'#4ecdc4';
+                    ictx.beginPath(); ictx.arc(x,y,8,0,2*Math.PI); ictx.fill();
+                    ictx.fillStyle='#fff'; ictx.font='bold 8px sans-serif'; ictx.fillText(idx+1,x,y);
+                    break;
+                }
             }
-            if (!hole) return;
-            const x = left + (hole-1)*cellW + cellW/2;
-            const y = type==='blow' ? top+cellH/2 : top+cellH+cellH/2;
-            octx.fillStyle = idx===melody.length-1 ? '#ff6b6b' : '#4ecdc4';
-            octx.beginPath(); octx.arc(x, y, 8, 0, 2*Math.PI); octx.fill();
-            octx.fillStyle='#fff'; octx.font='bold 8px sans-serif'; octx.fillText(idx+1, x, y);
         });
     }
 
-    function drawConcertina() {
-        const w=outputCanvas.width, h=outputCanvas.height;
-        octx.fillStyle='#2a2a3a'; octx.fillRect(0,0,w,h);
+    function drawConcertinaInput() {
+        const w=inputCanvas.width, h=inputCanvas.height;
+        ictx.fillStyle='#2a2a3a'; ictx.fillRect(0,0,w,h);
         const leftX=80, rightX=w-80, buttonR=20, spacing=50;
         const leftButtons = ['C4','D4','E4','F4','G4'];
         const rightButtons = ['A4','B4','C5'];
-        const allLeft = leftButtons.map((n,i)=>({note:n, x:leftX, y:60+i*spacing}));
-        const allRight = rightButtons.map((n,i)=>({note:n, x:rightX, y:100+i*spacing}));
-        octx.fillStyle='#ccc'; octx.font='11px sans-serif'; octx.textAlign='center';
-        [...allLeft, ...allRight].forEach(b=>{
-            octx.beginPath(); octx.arc(b.x, b.y, buttonR, 0,2*Math.PI); octx.strokeStyle='#888'; octx.stroke();
-            octx.fillText(b.note, b.x, b.y+4);
-        });
-        melody.forEach((n,idx)=>{
-            const noteES = pianoMapping(n.midi).split(": ")[1];
-            const noteKey = noteNameMap[noteES] || noteES;
-            let pos = [...allLeft, ...allRight].find(b=>b.note===noteKey);
-            if (pos) {
-                octx.fillStyle = idx===melody.length-1 ? '#ff6b6b' : '#4ecdc4';
-                octx.beginPath(); octx.arc(pos.x, pos.y, 14, 0,2*Math.PI); octx.fill();
-                octx.fillStyle='#fff'; octx.font='bold 10px sans-serif'; octx.fillText(idx+1, pos.x, pos.y+3);
+        const all = leftButtons.map((n,i)=>({note:n,x:leftX,y:60+i*spacing}))
+                      .concat(rightButtons.map((n,i)=>({note:n,x:rightX,y:100+i*spacing})));
+        ictx.fillStyle='#ccc'; ictx.font='11px sans-serif'; ictx.textAlign='center';
+        all.forEach(b=>{ ictx.beginPath(); ictx.arc(b.x,b.y,buttonR,0,2*Math.PI); ictx.strokeStyle='#888'; ictx.stroke(); ictx.fillText(b.note,b.x,b.y+4); });
+        melody.forEach((midi,idx)=>{
+            const noteES = pianoMapping(midi).split(": ")[1];
+            const key = noteNameMap[noteES]||noteES;
+            const btn = all.find(b=>b.note===key);
+            if (btn) {
+                ictx.fillStyle = idx===melody.length-1?'#ff6b6b':'#4ecdc4';
+                ictx.beginPath(); ictx.arc(btn.x,btn.y,14,0,2*Math.PI); ictx.fill();
+                ictx.fillStyle='#fff'; ictx.font='bold 10px sans-serif'; ictx.fillText(idx+1,btn.x,btn.y+3);
             }
         });
-        octx.fillStyle='#aaa'; octx.font='12px sans-serif';
-        octx.fillText('Izquierda', leftX, 30); octx.fillText('Derecha', rightX, 30);
+        ictx.fillStyle='#aaa'; ictx.font='12px sans-serif';
+        ictx.fillText('Izquierda',leftX,30); ictx.fillText('Derecha',rightX,30);
     }
 
-    function drawWind(instr) {
-        const w=outputCanvas.width, h=outputCanvas.height;
-        octx.fillStyle='#1a1a2e'; octx.fillRect(0,0,w,h);
-        const isQuena = instr==='quena';
-        const fingerings = isQuena ? quenaFingerings : fluteFingerings;
-        // Dibujar tubo
-        octx.strokeStyle='#c0b0a0'; octx.lineWidth=12; octx.beginPath();
-        octx.moveTo(80, h/2); octx.lineTo(w-80, h/2); octx.stroke();
-        // Agujeros (6)
+    function drawWindInput(instr) {
+        const w=inputCanvas.width, h=inputCanvas.height;
+        ictx.fillStyle='#1a1a2e'; ictx.fillRect(0,0,w,h);
+        ictx.strokeStyle='#c0b0a0'; ictx.lineWidth=12;
+        ictx.beginPath(); ictx.moveTo(80,h/2); ictx.lineTo(w-80,h/2); ictx.stroke();
         const holeX = [w*0.35, w*0.45, w*0.55, w*0.65, w*0.75, w*0.85];
+        const state = instr==='quena'? quenaState : fluteState;
         holeX.forEach((hx,i)=>{
-            octx.fillStyle='#222'; octx.beginPath(); octx.arc(hx, h/2, 10, 0,2*Math.PI); octx.fill();
-            octx.fillStyle='#666'; octx.font='9px sans-serif'; octx.fillText(i+1, hx-3, h/2-15);
+            ictx.fillStyle = state.holes[i] ? '#4ecdc4' : '#222';
+            ictx.beginPath(); ictx.arc(hx, h/2, 10, 0,2*Math.PI); ictx.fill();
+            ictx.fillStyle='#666'; ictx.font='9px sans-serif'; ictx.fillText(i+1, hx-3, h/2-15);
         });
-        // Marcar notas
-        melody.forEach((n,idx)=>{
-            const noteES = pianoMapping(n.midi).split(": ")[1];
-            const key = noteNameMap[noteES] || noteES;
+        melody.forEach((midi,idx)=>{
+            const noteES = pianoMapping(midi).split(": ")[1];
+            const key = noteNameMap[noteES]||noteES;
+            const fingerings = instr==='quena'? quenaFingerings : fluteFingerings;
             const digit = fingerings[key];
             if (!digit) return;
-            // Parsear agujeros tapados: "Tapados: 1,2,3" etc.
             const nums = digit.match(/\d+/g)?.map(Number) || [];
-            // Dibujar relleno en agujeros tapados
-            nums.forEach(num => {
-                if (num>=1 && num<=6) {
-                    const hx = holeX[num-1];
-                    octx.fillStyle = idx===melody.length-1 ? '#ff6b6b' : '#4ecdc4';
-                    octx.beginPath(); octx.arc(hx, h/2, 10, 0,2*Math.PI); octx.fill();
-                    octx.fillStyle='#fff'; octx.font='bold 8px sans-serif'; octx.textAlign='center';
-                    octx.fillText(idx+1, hx, h/2+3);
-                }
-            });
+            nums.forEach(num=>{ if(num>=1&&num<=6){ const hx=holeX[num-1];
+                ictx.fillStyle=idx===melody.length-1?'#ff6b6b':'#4ecdc4';
+                ictx.beginPath(); ictx.arc(hx,h/2,10,0,2*Math.PI); ictx.fill();
+                ictx.fillStyle='#fff'; ictx.font='bold 8px sans-serif'; ictx.fillText(idx+1,hx,h/2+3);
+            }});
         });
     }
 
-    // ========== ACTUALIZACIÓN DE UI ==========
-    function updateAll() {
-        drawGuitar();
-        updateTablature();
-        const instr = instrumentSelect.value;
-        drawOutputInstrument(instr);
-        updateTextTranscription(instr);
-        updateNotesSummary();
+    function updateInputTextRep() {
+        const instr = currentInputInstrument;
+        if (!melody.length) { inputTextRep.textContent='Sin notas'; return; }
+        inputTextRep.textContent = melody.map((midi,i)=> `Nota ${i+1}: ${pianoMapping(midi)}`).join('\n');
     }
 
-    function updateTablature() {
-        if (!melody.length) { tablatureDisplay.innerHTML='<span style="color:#555;">Haz clic en el diapasón para añadir notas...</span>'; return; }
-        const lines = Array(6).fill('');
-        melody.forEach(n => {
-            const vs = 5 - n.cuerda;
-            const f = n.traste.toString();
-            for (let s=0; s<6; s++) lines[s] += (s===vs) ? (f.length===1? '-'+f+'--':'-'+f+'-') : '----';
-        });
-        tablatureDisplay.innerHTML = guitarStringNames.map((name,i)=>`<span style="color:#ccc;">${name}</span>|${lines[i]}|\n`).join('');
-    }
-
-    function updateTextTranscription(instr) {
-        if (!melody.length) { textTranscription.textContent=''; return; }
-        textTranscription.innerHTML = melody.map((n,i)=>{
-            const t = transcribeNota(n.midi, instr);
-            return `<span style="color:#f0c060;">Nota ${i+1}:</span> ${t}`;
-        }).join('<br>');
-    }
-
-    function updateNotesSummary() {
-        if (!melody.length) notesSummary.innerHTML='<span style="color:#666;">Sin notas. Haz clic en el diapasón para comenzar.</span>';
-        else notesSummary.innerHTML = `<span class="badge">Total: <strong>${melody.length}</strong> nota(s)</span> <span class="badge">MIDI: ${melody.map(n=>n.midi).join(', ')}</span>`;
-    }
-
-    // ========== EVENTOS ==========
-    guitarCanvas.addEventListener('click', e => {
-        const rect = guitarCanvas.getBoundingClientRect();
-        const scaleX = guitarCanvas.width / rect.width;
-        const scaleY = guitarCanvas.height / rect.height;
+    // ========== EVENTOS DE ENTRADA ==========
+    inputCanvas.addEventListener('click', e => {
+        const rect = inputCanvas.getBoundingClientRect();
+        const scaleX = inputCanvas.width / rect.width;
+        const scaleY = inputCanvas.height / rect.height;
         const x = (e.clientX - rect.left) * scaleX;
         const y = (e.clientY - rect.top) * scaleY;
-        const fretW = (guitarCanvas.width-leftMargin-rightMargin)/(numFrets-1);
-        const traste = Math.round((x-leftMargin)/fretW);
-        if (traste<0 || traste>12) return;
-        const stringSp = (guitarCanvas.height-topMargin-bottomMargin)/5;
-        const vs = Math.round((y-topMargin)/stringSp);
-        if (vs<0 || vs>=6) return;
-        const cuerda = 5 - vs;
-        const midi = tunings.guitar[cuerda] + traste;
-        melody.push({midi, cuerda, traste});
+        const instr = currentInputInstrument;
+
+        if (['guitar','charango','ronroco','ukelele','bajo'].includes(instr)) {
+            const tuning = tunings[instr];
+            const maxFret = (instr==='charango')?10:12;
+            const numStrings = tuning.length;
+            const lM=50, rM=15, tM=30, bM=25;
+            const fretW = (inputCanvas.width-lM-rM)/maxFret;
+            const traste = Math.round((x-lM)/fretW);
+            if (traste<0 || traste>maxFret) return;
+            const stringSp = (inputCanvas.height-tM-bM)/(numStrings-1);
+            const s = Math.round((y-tM)/stringSp);
+            if (s<0 || s>=numStrings) return;
+            const midi = tuning[s] + traste;
+            melody.push(midi);
+        } else if (instr==='piano') {
+            const startOct=3, endOct=5, whiteKeys=[0,2,4,5,7,9,11];
+            const totalWhite = (endOct-startOct+1)*7;
+            const keyW = (inputCanvas.width-40)/totalWhite, left=20, top=30, keyH=inputCanvas.height-60;
+            const relX = x-left;
+            const whiteIndex = Math.floor(relX/keyW);
+            if (whiteIndex<0||whiteIndex>=totalWhite) return;
+            const oct = startOct + Math.floor(whiteIndex/7);
+            const noteInOct = whiteKeys[whiteIndex%7];
+            const midi = (oct+1)*12 + noteInOct;
+            melody.push(midi);
+        } else if (instr==='armonica') {
+            const holes=10, cellW=(inputCanvas.width-60)/holes, left=30, top=50, cellH=40;
+            const hole = Math.floor((x-left)/cellW)+1;
+            if (hole<1||hole>10) return;
+            const type = y < top+cellH ? 'blow' : (y < top+2*cellH ? 'draw' : null);
+            if (!type) return;
+            const midi = harmonicaChart[hole][type];
+            melody.push(midi);
+        } else if (instr==='concertina') {
+            const leftX=80, rightX=inputCanvas.width-80, spacing=50;
+            const leftButtons = ['C4','D4','E4','F4','G4'];
+            const rightButtons = ['A4','B4','C5'];
+            const all = leftButtons.map((n,i)=>({note:n,x:leftX,y:60+i*spacing}))
+                          .concat(rightButtons.map((n,i)=>({note:n,x:rightX,y:100+i*spacing})));
+            const clicked = all.find(b=> Math.hypot(x-b.x, y-b.y) < 18);
+            if (clicked) {
+                const noteES = clicked.note;
+                const key = noteNameMap[noteES]||noteES;
+                const midi = Object.entries(noteNameMap).find(([k,v])=>v===key)?.[0];
+                if (midi) {
+                    const oct = parseInt(midi.slice(-1));
+                    const noteIdx = noteNamesES.findIndex(n=> n+oct === midi);
+                    if (noteIdx!==-1) melody.push((oct+1)*12+noteIdx);
+                }
+            }
+        } else if (instr==='quena'||instr==='flauta') {
+            // toggle hole
+            const holeX = [inputCanvas.width*0.35,0.45,0.55,0.65,0.75,0.85];
+            const hole = holeX.findIndex(hx=> Math.abs(x-hx)<12 && Math.abs(y-inputCanvas.height/2)<12);
+            if (hole!==-1) {
+                const state = instr==='quena'? quenaState : fluteState;
+                state.holes[hole] = !state.holes[hole];
+                drawInputCanvas();
+            }
+        }
         updateAll();
     });
 
-    btnUndo.onclick = ()=> { if(melody.length) { melody.pop(); updateAll(); } };
-    btnClear.onclick = ()=> { if(melody.length && confirm('¿Borrar toda la melodía?')) { melody=[]; updateAll(); } };
-    instrumentSelect.onchange = ()=> { drawOutputInstrument(instrumentSelect.value); updateTextTranscription(instrumentSelect.value); };
+    // Botón añadir en quena/flauta
+    function createWindAddButton() {
+        inputExtraControls.innerHTML = '';
+        if (currentInputInstrument==='quena'||currentInputInstrument==='flauta') {
+            const btn = document.createElement('button');
+            btn.textContent = '➕ Añadir nota actual';
+            btn.onclick = ()=>{
+                const state = currentInputInstrument==='quena'? quenaState : fluteState;
+                const fingerings = currentInputInstrument==='quena'? quenaFingerings : fluteFingerings;
+                const digitStr = state.holes.map((h,i)=> h? i+1 : null).filter(Boolean).join(',');
+                let foundMidi = null;
+                for (const [key,desc] of Object.entries(fingerings)) {
+                    const descNums = desc.match(/\d+/g)?.map(Number) || [];
+                    if (descNums.length === state.holes.filter(Boolean).length &&
+                        descNums.every(n=> state.holes[n-1])) {
+                        const enKey = key;
+                        const esKey = Object.keys(noteNameMap).find(k=> noteNameMap[k]===enKey);
+                        if (esKey) {
+                            const oct = parseInt(esKey.slice(-1));
+                            const noteIdx = noteNamesES.findIndex(n=> n+oct === esKey);
+                            if (noteIdx!==-1) foundMidi = (oct+1)*12+noteIdx;
+                        }
+                        break;
+                    }
+                }
+                if (foundMidi!==null) {
+                    melody.push(foundMidi);
+                    updateAll();
+                } else alert('Digitación no reconocida');
+            };
+            inputExtraControls.appendChild(btn);
+        }
+    }
 
-    btnExport.onclick = ()=> {
-        if (!melody.length) { alert('No hay notas para exportar.'); return; }
-        const instr = instrumentSelect.value;
-        const names = {charango:'Charango',ronroco:'Ronroco',ukelele:'Ukelele',quena:'Quena',piano:'Piano',bajo:'Bajo',armonica:'Armónica',flauta:'Flauta traversa',concertina:'Concertina'};
-        let txt = '══════════════════════\n  TABTRANSCODE\n══════════════════════\n\n';
-        txt += `Instrumento: ${names[instr]}\n\n─── Tablatura guitarra ───\n`;
-        const lines = Array(6).fill('');
-        melody.forEach(n=>{ const vs=5-n.cuerda; const f=n.traste.toString(); for(let s=0;s<6;s++) lines[s]+=(s===vs?(f.length===1?'-'+f+'--':'-'+f+'-'):'----'); });
-        guitarStringNames.forEach((name,i)=> txt += `${name}|${lines[i]}|\n`);
-        txt += '\n─── Transcripción ───\n';
-        melody.forEach((n,i)=> txt += `Nota ${i+1}: ${transcribeNota(n.midi, instr)}\n`);
+    inputInstrumentSelect.addEventListener('change', ()=>{
+        currentInputInstrument = inputInstrumentSelect.value;
+        quenaState = { holes:[false,false,false,false,false,false] };
+        fluteState = { holes:[false,false,false,false,false,false] };
+        createWindAddButton();
+        drawInputCanvas();
+    });
+
+    // ========== DIBUJO DE SALIDA (similar al anterior) ==========
+    function drawOutputCanvas() {
+        const instr = outputInstrumentSelect.value;
+        octx.clearRect(0,0,outputCanvas.width,outputCanvas.height);
+        if (!melody.length) { octx.fillStyle='#888'; octx.font='14px sans-serif'; octx.textAlign='center'; octx.fillText('Añade notas en el instrumento de entrada',outputCanvas.width/2,outputCanvas.height/2); return; }
+        if (['charango','ronroco','ukelele','bajo','guitar'].includes(instr)) drawStringOutput(instr);
+        else if (instr==='piano') drawPianoOutput();
+        else if (instr==='armonica') drawHarmonicaOutput();
+        else if (instr==='concertina') drawConcertinaOutput();
+        else if (instr==='quena'||instr==='flauta') drawWindOutput(instr);
+        updateOutputTextRep();
+    }
+
+    function drawStringOutput(instr) {
+        const tuning = tunings[instr] || tunings.guitar;
+        const maxFret = (instr==='charango')?10:12;
+        const w=outputCanvas.width, h=outputCanvas.height;
+        octx.fillStyle='#2e1d10'; octx.fillRect(0,0,w,h);
+        const lM=50, tM=30, bM=25, numStrings=tuning.length;
+        const fretW = (w-lM-15)/maxFret;
+        for (let f=0;f<=maxFret;f++){ const fx=lM+f*fretW; octx.strokeStyle=f===0?'#ddd':'#999'; octx.beginPath(); octx.moveTo(fx,tM); octx.lineTo(fx,h-bM); octx.stroke(); }
+        for (let s=0;s<numStrings;s++){ const sy=tM+s*(h-tM-bM)/(numStrings-1); octx.strokeStyle='#ccc'; octx.beginPath(); octx.moveTo(lM-5,sy); octx.lineTo(lM+maxFret*fretW+5,sy); octx.stroke(); }
+        melody.forEach((midi,idx)=>{
+            const f = findFingering(midi, tuning, maxFret);
+            if(!f) return;
+            const s=f.cuerda-1, fret=f.traste;
+            const sy=tM+s*(h-tM-bM)/(numStrings-1);
+            const fx=fret===0?lM-8:lM+(fret-0.5)*fretW;
+            octx.fillStyle=idx===melody.length-1?'#ff6b6b':'#4ecdc4';
+            octx.beginPath(); octx.arc(fx,sy,7,0,2*Math.PI); octx.fill();
+            octx.fillStyle='#fff'; octx.font='bold 8px sans-serif'; octx.fillText(idx+1,fx,sy);
+        });
+    }
+
+    function drawPianoOutput() {
+        const w=outputCanvas.width, h=outputCanvas.height;
+        octx.fillStyle='#1a1a1a'; octx.fillRect(0,0,w,h);
+        const startOct=3, endOct=5, whiteKeys=[0,2,4,5,7,9,11];
+        const totalWhite=(endOct-startOct+1)*7, keyW=(w-40)/totalWhite, left=20, top=30, keyH=h-60;
+        for (let oct=startOct; oct<=endOct; oct++)
+            for (let i=0;i<7;i++){
+                const midi=(oct+1)*12+whiteKeys[i];
+                const x=left+((oct-startOct)*7+i)*keyW;
+                octx.fillStyle='#f8f8f0'; octx.strokeStyle='#333'; octx.fillRect(x,top,keyW-1,keyH); octx.strokeRect(x,top,keyW-1,keyH);
+                melody.forEach((m,idx)=>{ if(m===midi) octx.fillStyle=idx===melody.length-1?'#ff6b6b':'#4ecdc4'; octx.beginPath(); octx.arc(x+keyW/2,top+keyH-15-idx*10,5,0,2*Math.PI); octx.fill(); });
+            }
+    }
+
+    function drawHarmonicaOutput() {
+        const w=outputCanvas.width, h=outputCanvas.height, holes=10, cellW=(w-60)/holes, left=30, top=50, cellH=40;
+        octx.fillStyle='#1a1a2e'; octx.fillRect(0,0,w,h);
+        for (let i=1;i<=holes;i++){ const x=left+(i-1)*cellW+cellW/2; octx.fillStyle='#ccc'; octx.fillText(i,x,top-15); }
+        melody.forEach((midi,idx)=>{
+            for (let h=1;h<=10;h++) {
+                let type=null; if(harmonicaChart[h].blow===midi)type='blow'; else if(harmonicaChart[h].draw===midi)type='draw';
+                if(type){ const x=left+(h-1)*cellW+cellW/2, y=type==='blow'?top+cellH/2:top+cellH+cellH/2;
+                    octx.fillStyle=idx===melody.length-1?'#ff6b6b':'#4ecdc4'; octx.beginPath(); octx.arc(x,y,8,0,2*Math.PI); octx.fill(); }
+            }
+        });
+    }
+
+    function drawConcertinaOutput() {
+        const w=outputCanvas.width, h=outputCanvas.height, leftX=80, rightX=w-80;
+        octx.fillStyle='#2a2a3a'; octx.fillRect(0,0,w,h);
+        const left=['C4','D4','E4','F4','G4'], right=['A4','B4','C5'];
+        const all=left.map((n,i)=>({note:n,x:leftX,y:60+i*50})).concat(right.map((n,i)=>({note:n,x:rightX,y:100+i*50})));
+        octx.fillStyle='#ccc'; octx.font='11px sans-serif'; all.forEach(b=>{ octx.beginPath(); octx.arc(b.x,b.y,20,0,2*Math.PI); octx.stroke(); octx.fillText(b.note,b.x,b.y+4); });
+        melody.forEach((midi,idx)=>{
+            const noteES=pianoMapping(midi).split(": ")[1]; const key=noteNameMap[noteES]||noteES;
+            const btn=all.find(b=>b.note===key);
+            if(btn){ octx.fillStyle=idx===melody.length-1?'#ff6b6b':'#4ecdc4'; octx.beginPath(); octx.arc(btn.x,btn.y,14,0,2*Math.PI); octx.fill(); }
+        });
+    }
+
+    function drawWindOutput(instr) {
+        const w=outputCanvas.width, h=outputCanvas.height;
+        octx.fillStyle='#1a1a2e'; octx.fillRect(0,0,w,h);
+        octx.strokeStyle='#c0b0a0'; octx.lineWidth=12; octx.beginPath(); octx.moveTo(80,h/2); octx.lineTo(w-80,h/2); octx.stroke();
+        const holeX=[w*0.35,0.45,0.55,0.65,0.75,0.85];
+        holeX.forEach((hx,i)=>{ octx.fillStyle='#222'; octx.beginPath(); octx.arc(hx,h/2,10,0,2*Math.PI); octx.fill(); });
+        melody.forEach((midi,idx)=>{
+            const noteES=pianoMapping(midi).split(": ")[1]; const key=noteNameMap[noteES]||noteES;
+            const fingerings=instr==='quena'?quenaFingerings:fluteFingerings;
+            const digit=fingerings[key]; if(!digit)return;
+            const nums=digit.match(/\d+/g)?.map(Number)||[];
+            nums.forEach(num=>{ if(num>=1&&num<=6){ const hx=holeX[num-1];
+                octx.fillStyle=idx===melody.length-1?'#ff6b6b':'#4ecdc4';
+                octx.beginPath(); octx.arc(hx,h/2,10,0,2*Math.PI); octx.fill();
+                octx.fillStyle='#fff'; octx.font='bold 8px sans-serif'; octx.fillText(idx+1,hx,h/2+3);
+            }});
+        });
+    }
+
+    function updateOutputTextRep() {
+        const instr = outputInstrumentSelect.value;
+        if (!melody.length) { outputTextRep.textContent=''; return; }
+        outputTextRep.textContent = melody.map((midi,i)=> `Nota ${i+1}: ${transcribeNota(midi,instr)}`).join('\n');
+    }
+
+    // ========== EXPORTACIÓN TXT CON DIBUJOS ==========
+    function generateTextRepresentation(melody, instr) {
+        if (!melody.length) return 'Sin notas';
+        if (['guitar','charango','ronroco','ukelele','bajo'].includes(instr)) {
+            const tuning = tunings[instr] || tunings.guitar;
+            const numStrings = tuning.length;
+            const maxFret = (instr==='charango')?10:12;
+            const lines = Array(numStrings).fill('');
+            melody.forEach(midi => {
+                const f = findFingering(midi, tuning, maxFret);
+                if (!f) return;
+                const s = f.cuerda-1, fret = f.traste;
+                const fretStr = fret.toString();
+                for (let i=0; i<numStrings; i++) {
+                    if (i===s) lines[i] += (fretStr.length===1? '-'+fretStr+'--':'-'+fretStr+'-');
+                    else lines[i] += '----';
+                }
+            });
+            const stringLabels = instr==='guitar'? ['e','B','G','D','A','E'] : Array.from({length:numStrings},(_,i)=>i+1);
+            return stringLabels.map((l,i)=> `${l}|${lines[i]}|`).join('\n');
+        } else if (instr==='piano') {
+            return melody.map(midi=> pianoMapping(midi)).join(' ');
+        } else if (instr==='armonica') {
+            return melody.map(midi=> {
+                for (let h=1;h<=10;h++) { if(harmonicaChart[h].blow===midi) return `+${h}`; if(harmonicaChart[h].draw===midi) return `-${h}`; }
+                return '?';
+            }).join(' ');
+        } else if (instr==='concertina') {
+            return melody.map(midi=> {
+                const noteES = pianoMapping(midi).split(": ")[1];
+                const key = noteNameMap[noteES]||noteES;
+                return concertinaMap[key] || '?';
+            }).join(' | ');
+        } else if (instr==='quena'||instr==='flauta') {
+            const fingerings = instr==='quena'? quenaFingerings : fluteFingerings;
+            return melody.map(midi=> {
+                const noteES = pianoMapping(midi).split(": ")[1];
+                const key = noteNameMap[noteES]||noteES;
+                return fingerings[key] || '?';
+            }).join('\n');
+        }
+        return '';
+    }
+
+    btnExport.addEventListener('click', ()=>{
+        if (!melody.length) { alert('No hay melodía para exportar'); return; }
+        const inputInstr = currentInputInstrument;
+        const outputInstr = outputInstrumentSelect.value;
+        const inputRep = generateTextRepresentation(melody, inputInstr);
+        const outputRep = generateTextRepresentation(melody, outputInstr);
+        const txt = `══════════════════════\n  TABTRANSCODE\n══════════════════════\n\n` +
+            `Entrada: ${inputInstr}\n${inputRep}\n\n` +
+            `Salida: ${outputInstr}\n${outputRep}\n\n` +
+            `Notas individuales:\n${melody.map((m,i)=>`${i+1}: ${pianoMapping(m)} -> ${transcribeNota(m,outputInstr)}`).join('\n')}`;
         const blob = new Blob([txt],{type:'text/plain'});
         const a = document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='tabtranscode.txt'; a.click();
-    };
+    });
 
-    // Redibujar al redimensionar
-    window.addEventListener('resize', ()=> { drawGuitar(); drawOutputInstrument(instrumentSelect.value); });
-    document.addEventListener('keydown', e=> { if(e.key==='Backspace' && document.activeElement===document.body && melody.length) { melody.pop(); updateAll(); e.preventDefault(); } });
+    // ========== ACTUALIZACIÓN GLOBAL ==========
+    function updateAll() {
+        drawInputCanvas();
+        drawOutputCanvas();
+        updateOutputTextRep();
+    }
+
+    btnUndo.onclick = ()=>{ if(melody.length) { melody.pop(); updateAll(); } };
+    btnClear.onclick = ()=>{ if(melody.length && confirm('¿Borrar?')) { melody=[]; updateAll(); } };
+    outputInstrumentSelect.onchange = ()=>{ drawOutputCanvas(); updateOutputTextRep(); };
+
+    document.addEventListener('keydown', e=>{ if(e.key==='Backspace' && document.activeElement===document.body && melody.length){ melody.pop(); updateAll(); e.preventDefault(); } });
+    window.addEventListener('resize', ()=>{ drawInputCanvas(); drawOutputCanvas(); });
 
     // Inicial
-    drawGuitar();
-    drawOutputInstrument('charango');
-    updateTablature();
-    updateTextTranscription('charango');
-    updateNotesSummary();
+    createWindAddButton();
+    drawInputCanvas();
+    drawOutputCanvas();
+    updateOutputTextRep();
 })();
 </script>
 </body>
